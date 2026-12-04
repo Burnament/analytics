@@ -1,3 +1,7 @@
+!!! note "Inherited model-template documentation"
+    Analytics evaluates accepted evidence. This retained template guide does not
+    make analytics a simulator worker. See [the scoring protocol](scoring.md).
+
 # Administration directs; models return evidence
 
 The tournament authority is the independent

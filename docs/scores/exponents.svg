@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 604" role="img" aria-labelledby="title desc">
+<title id="title">Anchored perimeter-area exponents</title>
+<desc id="desc">Points and event-bootstrap intervals; missing results have no point. Dashed lines mark one half and two thirds.</desc>
+<rect width="820" height="604" fill="#f5f7f7"/>
+<g font-family="system-ui,sans-serif" font-size="14" fill="#182c31">
+<path d="M 380.82 45 V 574" stroke="#a7351e" stroke-dasharray="5 5"/>
+<text x="380.82" y="25" text-anchor="middle">½ smooth reference</text>
+<path d="M 567.89 45 V 574" stroke="#286b83" stroke-dasharray="5 5"/>
+<text x="567.89" y="25" text-anchor="middle">⅔ alternative</text>
+<text x="12" y="70">ELMFIRE</text>
+<text x="190" y="70" fill="#67777b">Awaiting verified runs</text>
+<text x="12" y="112">FARSITE</text>
+<text x="190" y="112" fill="#67777b">Awaiting verified runs</text>
+<text x="12" y="154">FlamMap / MTT</text>
+<text x="190" y="154" fill="#67777b">Awaiting verified runs</text>
+<text x="12" y="196">W.I.S.E.</text>
+<text x="190" y="196" fill="#67777b">Awaiting verified runs</text>
+<text x="12" y="238">Spark</text>
+<text x="190" y="238" fill="#67777b">Awaiting verified runs</text>
+<text x="12" y="280">PHOENIX RapidFire</text>
+<text x="190" y="280" fill="#67777b">Awaiting verified runs</text>
+<text x="12" y="322">Cell2Fire</text>
+<text x="190" y="322" fill="#67777b">Awaiting verified runs</text>
+<text x="12" y="364">WRF-SFIRE</text>
+<text x="190" y="364" fill="#67777b">Awaiting verified runs</text>
+<text x="12" y="406">CAWFE</text>
+<text x="190" y="406" fill="#67777b">Awaiting verified runs</text>
+<text x="12" y="448">QUIC-Fire</text>
+<text x="190" y="448" fill="#67777b">Awaiting verified runs</text>
+<text x="12" y="490">FIRETEC</text>
+<text x="190" y="490" fill="#67777b">Awaiting verified runs</text>
+<text x="12" y="532">WFDS</text>
+<text x="190" y="532" fill="#67777b">Awaiting verified runs</text>
+</g></svg>

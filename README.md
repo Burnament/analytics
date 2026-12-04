@@ -1,47 +1,26 @@
-# Burnament · fire model repository template
+# Burnament analytics
 
-A shared foundation for a tournament of fire models: different engines and inputs,
-one reproducible run manifest and one perimeter-through-time comparison table.
-This checkout provides working contract tools and synthetic fixtures. It does **not**
-include ELMFIRE or any other fire simulator, real fire data, or deployed cloud resources.
+Scaling estimation, evaluation, score keeping and reproducible exports for Burnament.
+Administration dispatches and accepts runs; analytics evaluates accepted evidence;
+the [public dashboard](https://burnament.github.io/public_dashboard/) presents the leaderboard.
+
+All regressions use `log(P/P₀) = σ log(A/A₀)` with **intercept exactly zero**.
 
 ```sh
-python -m venv .venv
-source .venv/bin/activate
 pip install -e '.[dev,elmfire]'
-firebench validate examples/run.json
-firebench normalize examples/run.json examples/perimeters.geojson results/demo
+burnament-score demo --output results/controls-001
+burnament-score build --output results/scoring-001
+burnament-score publish
+burnament-score check-site
 pytest
-mkdocs serve
+mkdocs build --strict
 ```
 
-`results/demo` contains polygons, metrics, the original manifest and QA. Use a fresh
-output directory for every run. The example uses placeholder provenance and is not
-eligible for tournament analysis.
+The current campaign is a draft with no submitted model results. Read the
+[scoring protocol](docs/scoring.md), [technical result record](docs/leaderboard.md)
+and [agent guide](AGENTS.md). Controls recover known geometry; they are not simulations.
 
-| Location | Purpose |
-| --- | --- |
-| `src/firebench/` | Shared validation, normalization CLI and packaged JSON Schema |
-| `src/elmfire_adapter/` | Optional model-specific historical raster importer |
-| `examples/` | Small synthetic inputs; no external data |
-| `tests/` | Contract, geometry, metrics and CLI checks; 90% coverage floor |
-| `data/` | Local staged inputs (ignored); manifests carry provenance |
-| `results/` | Local immutable run bundles (ignored) |
-| `containers/model/` | Non-root baseline container; customize for the engine |
-| `infra/` | Cloud execution and data lake conventions |
-| `docs/` | Human-readable website source |
-
-Start with [the model onboarding guide](docs/getting-started.md), then implement the
-[adapter and comparison contract](docs/contract.md). See [operations](docs/operations.md)
-for CI, cloud, security and template maintenance. Decisions are in [CHANGELOG.md](CHANGELOG.md).
-
-For each derived repository, change `model_id`, model setup instructions, container
-runtime and MkDocs identity. Keep the contract version consistent across repositories.
-Enable GitHub Pages under Settings → Pages → Source: GitHub Actions. Deployments run
-from `main`; no separate Sites hosting is required. Use branch protection to require
-CI before merging and configure dependency/security alerts in repository settings.
-
-Tournament direction comes from the separate
-[administration repository](https://github.com/Burnament/administration-). See
-[request/return coordination](docs/coordination.md) and the
-[historical ELMFIRE importer](docs/elmfire-import.md).
+`src/burnament_analytics/` owns evaluation. `config/scoring.json` owns the reviewed
+protocol; `evidence/submissions.json` indexes accepted bundles. `docs/` is the technical
+site and score-export source. Shared `firebench` and the optional ELMFIRE importer are
+inherited contract utilities, not analytics orchestration or actual engine execution.

@@ -57,3 +57,17 @@
 
 ## Decision Logging
 - Reflect meaningful structural, architectural, documentation, data-source, or design decisions in changelog, dev log, roadmap, or equivalent history files when appropriate.
+
+
+## Burnament agent readiness
+- Repository role: Scaling estimation, evaluation, uncertainty and reproducible exports from admin-accepted evidence. Do not dispatch model workers or present synthetic controls as model scores.
+- Organization front door and agent map: https://burnament.github.io/public_dashboard/agents/
+- Canonical local agent instructions are in this `AGENTS.md`; `agent.md` is a discovery pointer.
+- Before changing files, inspect repository status, this guide, local docs and existing prompt logs.
+- Preserve user changes and repository history. Do not force-push, reset, silently overwrite results or invent execution evidence.
+- Add a structured, sanitized record to `PROMPT_LOG.jsonl` for substantive AI work. Include the task summary, actual affected paths, validation, outcome and human-review state.
+- Log prompt summaries, not verbatim private conversations. Exclude credentials, personal information, unpublished manuscript text and restricted inputs. Do not guess the model name, tokens, costs, time savings or scientific effect.
+- Keep prompt logs append-only. Record corrections as new entries referencing the prior entry in the summary; never rewrite history to imply a different outcome.
+- Mark tests and human review accurately. A passing software check does not establish fire-model accuracy or human approval.
+- Shared CI/CD definitions live in Burnament/administration-. Model/scoring/public-site source remains owned here. Changes to shared contracts require administration review.
+- Follow `docs/agents.md` for handoff and prompt-log format; use repository-relative artifact paths and UTC timestamps.

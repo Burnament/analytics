@@ -67,3 +67,6 @@ build/
 /results/*
 !/results/README.md
 .playwright-mcp/
+
+# Local immutable evaluation/control runs; public exports are under docs/.
+results/

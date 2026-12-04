@@ -1,0 +1,271 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "campaign_id": {
+      "type": "string",
+      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]*$"
+    },
+    "status": {
+      "enum": [
+        "draft",
+        "locked"
+      ]
+    },
+    "mode": {
+      "enum": [
+        "tournament",
+        "demo"
+      ]
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "models": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "model_id": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9-]*$"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "repository": {
+            "type": "string",
+            "pattern": "^Burnament/[a-z0-9-]+$"
+          },
+          "website": {
+            "type": "string",
+            "format": "uri",
+            "pattern": "^https://"
+          }
+        },
+        "required": [
+          "model_id",
+          "name",
+          "repository",
+          "website"
+        ]
+      }
+    },
+    "events": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "event_id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]*$"
+          },
+          "scenario_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "scenario_sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "replicates": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "measurement_epsg": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "snapshot_times_s": {
+            "type": "array",
+            "minItems": 6,
+            "uniqueItems": true,
+            "items": {
+              "type": "number",
+              "minimum": 0
+            }
+          }
+        },
+        "required": [
+          "event_id",
+          "scenario_id",
+          "scenario_sha256",
+          "replicates",
+          "measurement_epsg",
+          "snapshot_times_s"
+        ]
+      }
+    },
+    "measurement": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "resolution_m": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "perimeter_convention": {
+          "enum": [
+            "total",
+            "exterior"
+          ]
+        },
+        "operator_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "simplification_tolerance_m": {
+          "type": "number",
+          "minimum": 0
+        },
+        "minimum_patch_area_m2": {
+          "type": "number",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "resolution_m",
+        "perimeter_convention",
+        "operator_id",
+        "simplification_tolerance_m",
+        "minimum_patch_area_m2"
+      ]
+    },
+    "window": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "time_min_s": {
+          "type": "number",
+          "minimum": 0
+        },
+        "time_max_s": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "area_min_m2": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "area_max_m2": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        }
+      },
+      "required": [
+        "time_min_s",
+        "time_max_s",
+        "area_min_m2",
+        "area_max_m2"
+      ]
+    },
+    "estimation": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "method": {
+          "const": "anchored-log-ols-through-origin"
+        },
+        "anchor": {
+          "const": "first-retained-snapshot"
+        },
+        "min_snapshots": {
+          "type": "integer",
+          "minimum": 6
+        },
+        "min_area_ratio": {
+          "type": "number",
+          "minimum": 2
+        },
+        "training_fraction": {
+          "type": "number",
+          "minimum": 0.5,
+          "maximum": 0.8
+        },
+        "min_independent_events": {
+          "type": "integer",
+          "minimum": 3
+        },
+        "max_endpoint_gap_fraction": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 0.5
+        }
+      },
+      "required": [
+        "method",
+        "anchor",
+        "min_snapshots",
+        "min_area_ratio",
+        "training_fraction",
+        "min_independent_events",
+        "max_endpoint_gap_fraction"
+      ]
+    },
+    "uncertainty": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "method": {
+          "const": "paired-event-percentile-bootstrap"
+        },
+        "resamples": {
+          "type": "integer",
+          "minimum": 200,
+          "maximum": 100000
+        },
+        "confidence": {
+          "type": "number",
+          "minimum": 0.8,
+          "maximum": 0.99
+        },
+        "seed": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "method",
+        "resamples",
+        "confidence",
+        "seed"
+      ]
+    },
+    "references": {
+      "const": [
+        0.5,
+        0.6666666666666666
+      ]
+    }
+  },
+  "required": [
+    "schema_version",
+    "campaign_id",
+    "status",
+    "mode",
+    "title",
+    "models",
+    "events",
+    "measurement",
+    "window",
+    "estimation",
+    "uncertainty",
+    "references"
+  ],
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:burnament:scoring:1.0.0",
+  "title": "Burnament anchored scaling protocol"
+}

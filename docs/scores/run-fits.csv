@@ -1,0 +1,1 @@
+model_id,event_id,replicate,run_id,sigma,intercept,training_intercept,anchor_time_s,anchor_area_m2,anchor_perimeter_m,area_ratio,snapshots,training_sigma,validation_male_free,validation_male_half,validation_male_two_thirds,receipt_sha256,acceptance_sha256,manifest_sha256,geometry_sha256

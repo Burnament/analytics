@@ -1,54 +1,25 @@
-<div class="eyebrow">BURNAMENT / MODEL REPOSITORY TEMPLATE</div>
+<div class="eyebrow">BURNAMENT / ANALYTICS</div>
 
-# Different fire models.<br>Shared evidence.
+# Evaluate the evidence.
 
-Compare how simulated fires grow, one perimeter at a time. This repository connects
-model-specific computation to a common record of inputs, geometry and reproducibility.
+Analytics owns scaling estimation, scoring protocols, uncertainty, evaluation and
+reproducible result exports. It consumes administration-accepted model evidence;
+it does not dispatch simulators or replace quality approval.
 
-[Run the example](getting-started.md){ .md-button .md-button--primary }
-[Read the contract](contract.md){ .md-button }
+[Scoring protocol](scoring.md){ .md-button .md-button--primary }
+[Evaluation record](leaderboard.md){ .md-button }
 
-!!! info "Template status · synthetic demonstration"
-    No fire simulator or real observations are bundled. Example polygons demonstrate
-    the pipeline; they do not measure model skill. Cloud execution and lake uploads
-    require configuration in each model repository.
+The public-facing leaderboard lives in the
+[Burnament dashboard](https://burnament.github.io/public_dashboard/leaderboard/).
+This site explains how the numbers are calculated and provides the underlying record.
 
-## From inputs to comparison
+## Roles and handoff
 
-<div class="grid cards" markdown>
+1. Model repositories generate outputs with native provenance.
+2. [Administration](https://burnament.github.io/administration-/) verifies returns,
+   communicates requests and oversees quality.
+3. Analytics rechecks accepted bundles, fits origin-constrained scaling regressions,
+   records exclusions and exports scores.
+4. The public dashboard presents these exports with their status and limitations.
 
-- **Discover & record**
-
-    Stream or subset input assets. Preserve sources, licenses, citations and exact checksums.
-
-- **Run & reproduce**
-
-    Capture parameters, seed, code commit, container digest and execution environment.
-
-- **Measure & inspect**
-
-    Validate polygon snapshots, calculate area and perimeter, and retain QA with each run.
-
-- **Connect & compare**
-
-    Publish immutable bundles to a shared lake. Join standardized rows across model repositories.
-
-</div>
-
-## A visible chain of evidence
-
-The demonstration grows a square from 100 to 300 metres on a side. Its area increases
-from 10,000 to 90,000 m² while its perimeter increases from 400 to 1,200 m.
-
-![Synthetic perimeter versus area: three square snapshots with increasing area and perimeter.](assets/perimeter-area.svg)
-
-[Inspect the example and QA](examples.md)
-
-## What every model contributes
-
-A model adapter supplies elapsed-time polygon snapshots in a declared projected CRS.
-The shared layer produces comparable metrics and a provenance-preserving bundle.
-The tournament analysis must also match scenario, observation time, resolution and
-measurement conventions before drawing conclusions.
-
-[Set up a model repository](getting-started.md) · [Data lake and operations](operations.md)
+[Model documentation](models.md) · [Agent guide](agents.md)

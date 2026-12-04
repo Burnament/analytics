@@ -1,3 +1,7 @@
+!!! note "Inherited model-template documentation"
+    Analytics evaluates accepted evidence. This retained template guide does not
+    make analytics a simulator worker. See [the scoring protocol](scoring.md).
+
 # Import existing ELMFIRE arrival outputs
 
 Historical cases live in the separate

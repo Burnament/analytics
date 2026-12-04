@@ -17,8 +17,14 @@ are integration work, not running services supplied by this template.
 
 ## CI and delivery
 
-Pull requests and pushes run Python 3.11–3.13 tests, enforce 90% shared-tool coverage,
-normalize the synthetic example and build the site with strict link checks. A separate
+Shared CI/CD definitions are maintained in `Burnament/administration-`; local thin
+callers retain this repository’s source and Pages ownership. Publish the admin reusable
+workflows before adopting callers. The public project front door is
+[public_dashboard](https://burnament.github.io/public_dashboard/).
+
+Pull requests and pushes call the administration-owned quality workflow on Python 3.12,
+enforce the repository coverage floor and build the site in strict mode. The shared
+contract tests include synthetic normalization; scientific engine validation is separate. A separate
 workflow builds and smoke-tests the non-root container. Pages deployment builds the docs
 from `main`. Monthly grouped dependency update PRs cover Python, Actions and Docker.
 
