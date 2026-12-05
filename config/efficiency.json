@@ -1,0 +1,8 @@
+{
+  "schema_version": "1.0.0",
+  "status": "draft",
+  "hardware_id": null,
+  "device": "cpu",
+  "cost_scope": "inference-only",
+  "skill_metric": "area_skill_vs_persistence"
+}
