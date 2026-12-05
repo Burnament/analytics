@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0.0",
+  "campaign_id": "extremes-v1",
+  "status": "draft",
+  "horizon_s": 86400,
+  "interval_s": 600,
+  "resolution_m": 30,
+  "max_initial_area_m2": 900,
+  "max_domain_area_m2": 10000000000,
+  "max_run_cpu_seconds": 3600,
+  "max_search_cpu_seconds": 36000,
+  "max_attempts_per_model": 10,
+  "hardware_id": null,
+  "device": "cpu",
+  "tie_absolute_tolerance": 1e-12,
+  "scenario_scope": "open-worldwide",
+  "candidates": []
+}

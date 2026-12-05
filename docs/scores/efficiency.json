@@ -13,8 +13,8 @@
   },
   "policy_sha256": "3b2af7db53208ce9148e4a1487419b376ce5867d290c2a72c1ea0a6e722da39f",
   "inventory_sha256": "df9082259b5fd8f2e8d0f181735af4e59bce69d12cfaf00510a1b1f1428e7029",
-  "implementation_sha256": "db091446fcdb3e663f85551dac9db48f72c791b8285f4cd3189967adc7f3ddcc",
-  "historical_sha256": "52235c86ca96465e9a9d2c7ba36bfd2e45464e2f1f320f319415de2e5a0bfb69",
+  "implementation_sha256": "c4483c8202f928dffe1b66d39fc546a74cde549f320ab8b9a6e48550d35596e0",
+  "historical_sha256": "e5e7e3659f02b3fe6b0c801d75ae0c79d5e3fe8f0e0f72e2b008b543b0907976",
   "models": [
     {
       "model_id": "elmfire",
@@ -427,5 +427,194 @@
   ],
   "run_costs": [],
   "exclusions": [],
-  "roi_interpretation": "Predictive skill yield per measured CPU-hour, staged-input GiB or recorded compute dollar; not financial ROI. No combined quality rank."
+  "roi_interpretation": "Predictive skill yield per measured CPU-hour, staged-input GiB or recorded compute dollar; not financial ROI. No combined quality rank.",
+  "native_readiness": [
+    {
+      "model_id": "elmfire",
+      "status": "native-smoke-verified",
+      "scope": "adapted idealized 64\u00d764 constant-fuel smoke",
+      "measurement": {
+        "status": "completed",
+        "timestamp": "2026-12-05T16:33:29.146808+00:00",
+        "scenario_id": "adapted-idealized-gr2-64x64",
+        "engine_commit": "f4927b7ce68cb74eb0eb117085cc920782c8644e",
+        "engine_dirty": true,
+        "cpu_seconds": 1.590808,
+        "wall_seconds": 2.451810749946162,
+        "hardware_id": "local-apple-arm64",
+        "declared_scalar_count": 15,
+        "active_scalar_count": null,
+        "logical_dataset_count": 1,
+        "staged_input_bytes": 184654,
+        "parameter_coverage": "declared-only; engine defaults not exhaustively expanded",
+        "data_coverage": "declared-generated-case; engine defaults not audited",
+        "report_sha256": "4c1e889b4209256aa4fd8f4dd206ff1f254ee2462c0dce8bb30d76d75b1d48a4",
+        "eligible_for_benchmark": false
+      },
+      "profile_sha256": "d1644c130b09ff6d46a67dfe708908e7cc1ba92d97234792ae73ea93ad3cf6f8"
+    },
+    {
+      "model_id": "farsite",
+      "status": "native-smoke-verified",
+      "scope": "public Linux fork with two documented portability fixes; adapted flatland smoke",
+      "measurement": {
+        "status": "completed",
+        "timestamp": "2026-12-05T16:33:22.458489+00:00",
+        "scenario_id": "upstream-flatland-adapted-30min",
+        "engine_commit": "4537d60ab013fa91d0b49d8efb385ffb1b3ddd13",
+        "engine_dirty": true,
+        "cpu_seconds": 0.026798,
+        "wall_seconds": 0.06238074996508658,
+        "hardware_id": "local-apple-arm64",
+        "declared_scalar_count": 21,
+        "active_scalar_count": null,
+        "logical_dataset_count": 1,
+        "staged_input_bytes": 168552,
+        "parameter_coverage": "declared-only; engine defaults not exhaustively expanded",
+        "data_coverage": "declared-case-inputs; runtime file reads not traced",
+        "report_sha256": "614d1010adb9cacaf25362795f8ef6ef19112c789a25847bce58dc7d4f97c05b",
+        "eligible_for_benchmark": false
+      },
+      "profile_sha256": "b3773c8852fee0f7d763b53261682429a363752861dc5653532a46c6cc458bf0"
+    },
+    {
+      "model_id": "flammap-mtt",
+      "status": "build-or-platform-setup-needed",
+      "scope": "native engine/case not yet configured",
+      "measurement": null,
+      "profile_sha256": "cc70640d79e252e52e40be4cd4a083be12873bd81cc53ddfec9b9bcc746cd351"
+    },
+    {
+      "model_id": "wise",
+      "status": "blocked-platform-emulation",
+      "scope": "Public 1.0.6-beta.6 amd64 package installed; CPU topology reports zero cores under local ARM emulation and adapted offline demo segfaults. Native x86_64 replay required.",
+      "measurement": {
+        "status": "failed",
+        "timestamp": "2026-12-05T19:19:28.321414+00:00",
+        "scenario_id": "upstream-demo-shortened-offline",
+        "engine_commit": "9612e2bc29c7c78080d5a30c79894480156ce0cd",
+        "engine_dirty": true,
+        "cpu_seconds": 0.414121,
+        "wall_seconds": 0.45529008299996576,
+        "hardware_id": "local-linux-amd64-emulated",
+        "declared_scalar_count": 2,
+        "active_scalar_count": null,
+        "logical_dataset_count": 1,
+        "staged_input_bytes": 58218,
+        "parameter_coverage": "declared-only",
+        "data_coverage": "declared-only",
+        "report_sha256": "785c8267dc1f276b840314d9a2675250ffaf3aa4df622c7bde8e0ba05b802db3",
+        "eligible_for_benchmark": false
+      },
+      "profile_sha256": "edde1224a73004d3d5f95e4e3e5e38aa9742db5b49a9c2f88d20af0dd0d1fcfa"
+    },
+    {
+      "model_id": "spark",
+      "status": "deferred-licensed",
+      "scope": "native engine/case not yet configured",
+      "measurement": null,
+      "profile_sha256": "e2bf94ee87256a732981fb897eb8998aac8c28c7d4c8ac981116b7e2d666c6ca"
+    },
+    {
+      "model_id": "phoenix-rapidfire",
+      "status": "deferred-licensed",
+      "scope": "native engine/case not yet configured",
+      "measurement": null,
+      "profile_sha256": "6e7aa660d44eb199cc4b8d3b9b1542a7510e5af8fd0b4ab7b95e35a8789660dc"
+    },
+    {
+      "model_id": "cell2fire",
+      "status": "native-smoke-verified",
+      "scope": "upstream Sub40x40 one-realization smoke",
+      "measurement": {
+        "status": "completed",
+        "timestamp": "2026-12-05T16:33:21.847926+00:00",
+        "scenario_id": "upstream-sub40x40-one-realization",
+        "engine_commit": "b860bcc57757172d20371dd4cca93f0ad8a6c598",
+        "engine_dirty": false,
+        "cpu_seconds": 0.07994499999999999,
+        "wall_seconds": 0.1223190410528332,
+        "hardware_id": "local-apple-arm64",
+        "declared_scalar_count": 11,
+        "active_scalar_count": null,
+        "logical_dataset_count": 1,
+        "staged_input_bytes": 107658,
+        "parameter_coverage": "declared-only; engine defaults not exhaustively expanded",
+        "data_coverage": "declared-case-inputs; runtime file reads not traced",
+        "report_sha256": "e058fe857f5e7c6482f559ecff40137e72debc5f82c9f55b35048c296686ac21",
+        "eligible_for_benchmark": false
+      },
+      "profile_sha256": "57547b76ca2275f662636b296ff9f02d9cdedbd41e902465c0866c7a2764211b"
+    },
+    {
+      "model_id": "wrf-sfire",
+      "status": "native-smoke-verified",
+      "scope": "Public Linux ARM64 build; adapted upstream hill ifire=1 SFIRE case shortened to 20 simulated seconds",
+      "measurement": {
+        "status": "completed",
+        "timestamp": "2026-12-05T19:33:32.837067+00:00",
+        "scenario_id": "upstream-hill-sfire-shortened-20s",
+        "engine_commit": "9801186f3ef8a500ec106aecfdcb051c4d1e38db",
+        "engine_dirty": true,
+        "cpu_seconds": 10.458343,
+        "wall_seconds": 11.1595256720002,
+        "hardware_id": "local-linux-arm64-container",
+        "declared_scalar_count": 284,
+        "active_scalar_count": null,
+        "logical_dataset_count": 1,
+        "staged_input_bytes": 17739,
+        "parameter_coverage": "declared-only; fuel table and effective defaults incomplete",
+        "data_coverage": "declared-only",
+        "report_sha256": "b94375db5bd88c392d3e3d4709d19a64e3900eeca0fe7e4fcea390cc718ee2c3",
+        "eligible_for_benchmark": false
+      },
+      "profile_sha256": "968f53b9a411f946b8086b1ef341da23acc27e35b0a292e0515a5df0a27d4ed9"
+    },
+    {
+      "model_id": "cawfe",
+      "status": "deferred-licensed",
+      "scope": "native engine/case not yet configured",
+      "measurement": null,
+      "profile_sha256": "5f93812b909479f89734c302ea922c8aba1a295830d4f6d725c4ddb99edc2511"
+    },
+    {
+      "model_id": "quic-fire",
+      "status": "deferred-licensed",
+      "scope": "native engine/case not yet configured",
+      "measurement": null,
+      "profile_sha256": "973ab06578096680b75ed8ad000495180ead58dc3ed8cf997e8e0d6191325c7f"
+    },
+    {
+      "model_id": "firetec",
+      "status": "deferred-licensed",
+      "scope": "native engine/case not yet configured",
+      "measurement": null,
+      "profile_sha256": "49acdf060b31f0c15d8a59da6404429a2eb454ea01edb0a51aae8c75273c6ae7"
+    },
+    {
+      "model_id": "wfds",
+      "status": "native-component-smoke-verified",
+      "scope": "FDS 6.11.2 vegetation-convection component smoke; not a full legacy WFDS spread adapter",
+      "measurement": {
+        "status": "completed",
+        "timestamp": "2026-12-05T16:33:38.568331+00:00",
+        "scenario_id": "fds-6.11.2-ground-vegetation-convection",
+        "engine_commit": "8e4c2c4a479a37f42f6e1142ea6580f0eb64ac1b",
+        "engine_dirty": true,
+        "cpu_seconds": 4.9312879999999994,
+        "wall_seconds": 8.405943166930228,
+        "hardware_id": "local-apple-arm64",
+        "declared_scalar_count": 4,
+        "active_scalar_count": null,
+        "logical_dataset_count": 1,
+        "staged_input_bytes": 3259,
+        "parameter_coverage": "declared-only; FDS defaults not exhaustively expanded",
+        "data_coverage": "declared-case-inputs; runtime file reads not traced",
+        "report_sha256": "80e1602680cea013b0deeeafa95fc243ff5899d469f495a9c4c99ef95fa3d4fb",
+        "eligible_for_benchmark": false
+      },
+      "profile_sha256": "054f65a2e3c57004bc239105cf2da705a59d550e52654e2f743e9503946b7a00"
+    }
+  ],
+  "native_readiness_sha256": "ded14267038021232792654787b97483a089183a79d04ed8f2f5945c262ee074"
 }

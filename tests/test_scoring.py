@@ -154,6 +154,8 @@ def rebuild(controls, tmp_path, change=None, tournament=False):
         manifest['git_commit'] = '1' * 40
         manifest['container_image'] = 'example.invalid/test@sha256:' + '1' * 64
         manifest['inputs'][0]['sha256'] = '1' * 64
+        reference = json.loads((ROOT / 'config/tournament-rules.json').read_text())
+        manifest['parameters']['tournament'] = dict(ruleset_id=reference['ruleset_id'], rules_sha256=reference['rules_sha256'], competition='scaling-half')
     if change: change(config, request, manifest, geometry)
     (source / 'run.json').write_text(json.dumps(manifest))
     (source / 'perimeters.geojson').write_text(json.dumps(geometry))
@@ -162,6 +164,7 @@ def rebuild(controls, tmp_path, change=None, tournament=False):
     acceptance = dict(request_id=request['request_id'], campaign_id=request['campaign_id'], purpose=request['purpose'],
                       request_sha256=request_digest(request), metrics_path='metrics.csv', receipt_path='receipt.json',
                       eligible_for_analysis=tournament)
+    if tournament: acceptance['tournament_rules'] = manifest['parameters']['tournament'] | dict(review_sha256='1'*64)
     (bundle / 'acceptance.json').write_text(json.dumps(acceptance))
     return config, dict(schema_version='1.0.0', submissions=[entry]), tmp_path, bundle
 
@@ -272,3 +275,11 @@ def test_cli(tmp_path, monkeypatch, command):
     args = ['--config', str(ROOT / 'config/scoring.json'), '--submissions', str(ROOT / 'evidence/submissions.json')]
     if command == 'check-site': s.main(['publish', *args, '--docs', str(docs)])
     s.main([command, *args, *(['--output', str(tmp_path / 'out')] if command == 'build' else ['--docs', str(docs)])])
+
+
+def test_rules_acceptance_required(controls, tmp_path):
+    config, inv, root, bundle = rebuild(controls, tmp_path, tournament=True)
+    acceptance = json.loads((bundle / 'acceptance.json').read_text()); acceptance.pop('tournament_rules')
+    (bundle / 'acceptance.json').write_text(json.dumps(acceptance))
+    report = s.score(config, inv, root)
+    assert not report['run_fits'] and any('rules acceptance' in e.get('reason','') for e in report['exclusions'])

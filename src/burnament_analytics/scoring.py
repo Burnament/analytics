@@ -117,6 +117,18 @@ def load_run(entry, config, root, geometry_only=False):
                 or request['target_commit'] == '0' * 40 or manifest['container_image'].endswith('0' * 64)
                 or any(i['sha256'] == '0' * 64 for i in manifest['inputs'])):
             raise ValueError('Placeholder provenance is ineligible')
+        rule_reference = json.loads(files('burnament_analytics').joinpath('tournament-rules-reference.json').read_text())
+        acknowledged = manifest['parameters'].get('tournament', {})
+        admitted = acceptance.get('tournament_rules', {})
+        if (acknowledged.get('rules_sha256') != rule_reference['rules_sha256']
+                or admitted.get('rules_sha256') != rule_reference['rules_sha256']
+                or acknowledged.get('ruleset_id') != rule_reference['ruleset_id']
+                or admitted.get('ruleset_id') != rule_reference['ruleset_id']
+                or acknowledged.get('competition') not in ('scaling-half', 'scaling-two-thirds', 'historical', 'efficiency')
+                or admitted.get('competition') != acknowledged.get('competition')
+                or not isinstance(admitted.get('review_sha256'), str) or len(admitted['review_sha256']) != 64):
+            raise ValueError('Missing or mismatched tournament rules acceptance')
+
     elif request['purpose'] != 'integration-test':
         raise ValueError('Demo mode requires integration-test evidence')
     if (manifest['measurement_crs']['code'] != event['measurement_epsg']

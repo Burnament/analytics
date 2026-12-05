@@ -21,7 +21,7 @@ firebench = "firebench.cli:main"
 where = ["src"]
 
 [tool.setuptools.package-data]
-burnament_analytics = ["schemas/*.json"]
+burnament_analytics = ["schemas/*.json", "tournament-rules-reference.json"]
 firebench = ["schemas/*.json"]
 
 [tool.pytest.ini_options]

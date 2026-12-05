@@ -1,0 +1,227 @@
+{
+  "schema_version": "1.0.0",
+  "analysis": "extremes-v1",
+  "policy": {
+    "schema_version": "1.0.0",
+    "campaign_id": "extremes-v1",
+    "status": "draft",
+    "horizon_s": 86400,
+    "interval_s": 600,
+    "resolution_m": 30,
+    "max_initial_area_m2": 900,
+    "max_domain_area_m2": 10000000000,
+    "max_run_cpu_seconds": 3600,
+    "max_search_cpu_seconds": 36000,
+    "max_attempts_per_model": 10,
+    "hardware_id": null,
+    "device": "cpu",
+    "tie_absolute_tolerance": 1e-12,
+    "scenario_scope": "open-worldwide",
+    "candidates": []
+  },
+  "policy_sha256": "0303d4e64f0ac53cdb7228866aae51fe66885643ee3b11619b036ceea51a60df",
+  "inventory_sha256": "2d99e58e9385f805fb5e3e2d6f67519e960d87d805e4d9a8987935cab86a51a4",
+  "rules_sha256": "d0cc23e79e526d66a25f71a94ec6e2482370d86592c2434dfb9e741d543dc8ef",
+  "implementation_sha256": "3cf525105039a89a47d86f7ae7216ac8166164429017cce2b91facc45dcf77bd",
+  "boards": {
+    "largest": [
+      {
+        "model_id": "elmfire",
+        "name": "ELMFIRE",
+        "value": null,
+        "candidate_id": null,
+        "rank": null,
+        "status": "unranked"
+      },
+      {
+        "model_id": "farsite",
+        "name": "FARSITE",
+        "value": null,
+        "candidate_id": null,
+        "rank": null,
+        "status": "unranked"
+      },
+      {
+        "model_id": "flammap-mtt",
+        "name": "FlamMap / MTT",
+        "value": null,
+        "candidate_id": null,
+        "rank": null,
+        "status": "unranked"
+      },
+      {
+        "model_id": "wise",
+        "name": "W.I.S.E.",
+        "value": null,
+        "candidate_id": null,
+        "rank": null,
+        "status": "unranked"
+      },
+      {
+        "model_id": "spark",
+        "name": "Spark",
+        "value": null,
+        "candidate_id": null,
+        "rank": null,
+        "status": "unranked"
+      },
+      {
+        "model_id": "phoenix-rapidfire",
+        "name": "PHOENIX RapidFire",
+        "value": null,
+        "candidate_id": null,
+        "rank": null,
+        "status": "unranked"
+      },
+      {
+        "model_id": "cell2fire",
+        "name": "Cell2Fire",
+        "value": null,
+        "candidate_id": null,
+        "rank": null,
+        "status": "unranked"
+      },
+      {
+        "model_id": "wrf-sfire",
+        "name": "WRF-SFIRE",
+        "value": null,
+        "candidate_id": null,
+        "rank": null,
+        "status": "unranked"
+      },
+      {
+        "model_id": "cawfe",
+        "name": "CAWFE",
+        "value": null,
+        "candidate_id": null,
+        "rank": null,
+        "status": "unranked"
+      },
+      {
+        "model_id": "quic-fire",
+        "name": "QUIC-Fire",
+        "value": null,
+        "candidate_id": null,
+        "rank": null,
+        "status": "unranked"
+      },
+      {
+        "model_id": "firetec",
+        "name": "FIRETEC",
+        "value": null,
+        "candidate_id": null,
+        "rank": null,
+        "status": "unranked"
+      },
+      {
+        "model_id": "wfds",
+        "name": "WFDS",
+        "value": null,
+        "candidate_id": null,
+        "rank": null,
+        "status": "unranked"
+      }
+    ],
+    "fastest": [
+      {
+        "model_id": "elmfire",
+        "name": "ELMFIRE",
+        "value": null,
+        "candidate_id": null,
+        "rank": null,
+        "status": "unranked"
+      },
+      {
+        "model_id": "farsite",
+        "name": "FARSITE",
+        "value": null,
+        "candidate_id": null,
+        "rank": null,
+        "status": "unranked"
+      },
+      {
+        "model_id": "flammap-mtt",
+        "name": "FlamMap / MTT",
+        "value": null,
+        "candidate_id": null,
+        "rank": null,
+        "status": "unranked"
+      },
+      {
+        "model_id": "wise",
+        "name": "W.I.S.E.",
+        "value": null,
+        "candidate_id": null,
+        "rank": null,
+        "status": "unranked"
+      },
+      {
+        "model_id": "spark",
+        "name": "Spark",
+        "value": null,
+        "candidate_id": null,
+        "rank": null,
+        "status": "unranked"
+      },
+      {
+        "model_id": "phoenix-rapidfire",
+        "name": "PHOENIX RapidFire",
+        "value": null,
+        "candidate_id": null,
+        "rank": null,
+        "status": "unranked"
+      },
+      {
+        "model_id": "cell2fire",
+        "name": "Cell2Fire",
+        "value": null,
+        "candidate_id": null,
+        "rank": null,
+        "status": "unranked"
+      },
+      {
+        "model_id": "wrf-sfire",
+        "name": "WRF-SFIRE",
+        "value": null,
+        "candidate_id": null,
+        "rank": null,
+        "status": "unranked"
+      },
+      {
+        "model_id": "cawfe",
+        "name": "CAWFE",
+        "value": null,
+        "candidate_id": null,
+        "rank": null,
+        "status": "unranked"
+      },
+      {
+        "model_id": "quic-fire",
+        "name": "QUIC-Fire",
+        "value": null,
+        "candidate_id": null,
+        "rank": null,
+        "status": "unranked"
+      },
+      {
+        "model_id": "firetec",
+        "name": "FIRETEC",
+        "value": null,
+        "candidate_id": null,
+        "rank": null,
+        "status": "unranked"
+      },
+      {
+        "model_id": "wfds",
+        "name": "WFDS",
+        "value": null,
+        "candidate_id": null,
+        "rank": null,
+        "status": "unranked"
+      }
+    ]
+  },
+  "runs": [],
+  "exclusions": [],
+  "interpretation": "Open-world simulation stress tests combine scenario selection and engine behavior; not historical predictive skill or real-world fire guidance."
+}

@@ -22,11 +22,7 @@ callers retain this repository’s source and Pages ownership. Publish the admin
 workflows before adopting callers. The public project front door is
 [public_dashboard](https://burnament.github.io/public_dashboard/).
 
-Pull requests and pushes call the administration-owned quality workflow on Python 3.12,
-enforce the repository coverage floor and build the site in strict mode. The shared
-contract tests include synthetic normalization; scientific engine validation is separate. A separate
-workflow builds and smoke-tests the non-root container. Pages deployment builds the docs
-from `main`. Monthly grouped dependency update PRs cover Python, Actions and Docker.
+Pull requests and manual checks use the administration-owned quality workflow. Main-branch Pages builds run the repository tests, prompt-log validation and rule-copy checks before deployment. These are complementary gates rather than two full push-triggered test runs. Model contract containers use the shared smoke definition; analytics/dashboard container checks are manual. Container smoke is not native engine validation.
 
 Require the CI checks in branch protection. Enable dependency review/security alerts,
 restrict Actions permissions, and choose release/image signing and vulnerability scanning

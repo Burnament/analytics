@@ -121,7 +121,7 @@
   },
   "protocol_sha256": "9ec46e1ab3731c375115a3c8d4c73bb2cbbd8d999376316d4b82e7d2a37ff561",
   "inventory_sha256": "df9082259b5fd8f2e8d0f181735af4e59bce69d12cfaf00510a1b1f1428e7029",
-  "implementation_sha256": "dbd6aeafb0a272057415d3ebb3097be1e2c7706b2ce9ea9f216621e608868dec",
+  "implementation_sha256": "3164da628c25e78b51079fd0fd90808ed5d9f928c7d9474876a6fea400fb5cb0",
   "models": [
     {
       "model_id": "elmfire",

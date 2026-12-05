@@ -175,6 +175,8 @@ def test_historical_full_receipt_path_independent_of_scaling_window(tmp_path):
         manifest = json.loads((source / 'run.json').read_text())
         manifest.update(git_commit='1'*40, container_image='example.invalid/control@sha256:'+'1'*64)
         manifest['inputs'][0]['sha256'] = '1'*64
+        reference=json.loads((Path(__file__).parents[1]/'config/tournament-rules.json').read_text())
+        manifest['parameters']['tournament']=dict(ruleset_id=reference['ruleset_id'],rules_sha256=reference['rules_sha256'],competition='historical')
         ref = next(e for e in protocol['events'] if e['event_id'] == entry['event_id'])
         manifest['parameters']['historical'] = dict(observations_sha256=ref['observations_sha256'],
             cutoff_time_s=ref['times_s'][0], forcing_regime=ref['forcing_regime'])
@@ -185,6 +187,7 @@ def test_historical_full_receipt_path_independent_of_scaling_window(tmp_path):
         acceptance = dict(request_id=request['request_id'], campaign_id=config['campaign_id'],
             purpose='tournament', eligible_for_analysis=True, request_sha256=request_digest(request),
             metrics_path='metrics.csv', receipt_path='receipt.json')
+        acceptance['tournament_rules']=manifest['parameters']['tournament'] | dict(review_sha256='1'*64)
         (bundle / 'acceptance.json').write_text(json.dumps(acceptance))
     report = h.evaluate(config, inv, protocol, root)
     assert len(report['run_metrics']) == 6 and not report['exclusions']

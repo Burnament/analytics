@@ -14,7 +14,7 @@
   "scaling_protocol_sha256": "9ec46e1ab3731c375115a3c8d4c73bb2cbbd8d999376316d4b82e7d2a37ff561",
   "inventory_sha256": "df9082259b5fd8f2e8d0f181735af4e59bce69d12cfaf00510a1b1f1428e7029",
   "implementation_sha256": "c69930b706c81349996535e849c3baf6ab1dd291f2f4b7019fce187edc54ef4d",
-  "admission_implementation_sha256": "575969ec93d87ecb3abcf54096ec0acc0c9b7c6e58f9d82a86c9aaf4788da2ed",
+  "admission_implementation_sha256": "6570b618b100eb47a79a4e35fb94910d6fe60f4241bfa9333bc92722fe8a6090",
   "models": [
     {
       "model_id": "elmfire",

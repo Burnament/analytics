@@ -70,3 +70,6 @@ build/
 
 # Local immutable evaluation/control runs; public exports are under docs/.
 results/
+
+# Local native caches and exploration inputs
+.local/

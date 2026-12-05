@@ -47,3 +47,15 @@
   blocking verification of actual legacy rasters and their original metadata.
 - Extend shared tests to 47 cases, with 96% coverage, including request/return rejection and
   a known raster fixture. No remote dispatch, cloud provision or repository push performed.
+
+## 2026-12-05 — Efficiency extremes rules
+
+Implemented independent parameter/data/compute/skill-yield and Pareto boards, unranked native metadata, separate bounded extent/expansion scoring with search-ledger reconciliation, and rules acceptance rechecks. Added protocols, goals/rules discovery and generated provenance-bearing exports. No accepted real-model cohort or completed extreme-search campaign is ranked.
+
+## 2026-12-05 — Organization cleanup
+
+Matched all 17 organization repositories to the role registry; applied scoped workflow/role cleanup, native-cache context exclusions, unused site-payload exclusions and ownership/status documentation corrections. Preserved source history, contract snapshots, offline rules and scientific artifacts. Model workers now delegate centrally; data supply no longer has a model executor. PR/manual CI and main Pages divide quality work; hosted rollout remains pending.
+
+## 2026-12-05 — Native exploration diagnostics
+
+Added geometry/clock/cost-binding validation and anchored unranked exploration diagnostics, full sanitized attempt ledger and model-specific objective selections. An isolated Cell2Fire trace, corrected ELMFIRE CRS binding, FARSITE ignition/resolution failures and WRF ghost/output semantics are disclosed. No observations or incomplete costs are converted into historical/ROI scores.
