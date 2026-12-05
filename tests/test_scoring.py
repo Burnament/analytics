@@ -39,6 +39,13 @@ def test_full_geometry_controls_and_origin(controls):
     assert report['models'][1]['sigma'] == pytest.approx(2 / 3)
     assert report['models'][0]['half_proximity_rank'] == 1
     assert report['models'][1]['half_proximity_rank'] == 2
+    assert report['models'][0]['two_thirds_proximity_rank'] == 2
+    assert report['models'][1]['two_thirds_proximity_rank'] == 1
+    from burnament_analytics.publication import markdown
+    page = markdown(report)
+    half, thirds = page.split('### Closest to ½')[1].split('### Closest to ⅔')
+    assert half.index('Expanding squares') < half.index('Elongating rectangles')
+    assert thirds.index('Elongating rectangles') < thirds.index('Expanding squares')
     assert report['models'][0]['contains_half']
     assert report['models'][1]['contains_two_thirds']
     assert report['paired_comparisons'][0]['sigma_a_minus_b'] == pytest.approx(-1 / 6)
@@ -51,6 +58,17 @@ def test_origin_fit_does_not_estimate_intercept():
     fit = s.origin_fit([0, 1, 2], [2, 3, 4])
     assert fit['sigma'] == pytest.approx(11 / 5)
     assert fit['intercept'] == 0
+
+
+def test_proximity_boards_share_ties_independently(controls, monkeypatch):
+    config, inv, root = inputs(controls)
+    original = s.load_run
+    def tied(*args):
+        return original(*args) | dict(sigma=0.6)
+    monkeypatch.setattr(s, 'load_run', tied)
+    report = s.score(config, inv, root)
+    assert [r['half_proximity_rank'] for r in report['models']] == [1, 1]
+    assert [r['two_thirds_proximity_rank'] for r in report['models']] == [1, 1]
 
 
 @pytest.mark.parametrize('x,y', [([], []), ([0, 0], [1, 1]), ([1], []), ([float('nan')], [2])])
@@ -200,6 +218,7 @@ def test_missing_replica_does_not_count_as_event(controls):
     assert a['valid_runs'] == 5
     assert a['status'] == 'incomplete'
     assert a['sigma_ci'] is None and a['half_proximity_rank'] is None
+    assert a['two_thirds_proximity_rank'] is None
 
 
 def test_events_have_equal_weight_and_bootstrap_is_paired(controls, monkeypatch):
@@ -207,7 +226,8 @@ def test_events_have_equal_weight_and_bootstrap_is_paired(controls, monkeypatch)
     def fake(entry, config, root):
         event = int(entry['event_id'].split('-')[-1])
         sigma = 0.4 + event * 0.1 + (0.1 if entry['model_id'] == 'control-rectangle' else 0)
-        return dict(sigma=sigma, log_rmse=0, validation_male_free=0, validation_male_half=0.1, validation_male_two_thirds=0.2)
+        return dict(sigma=sigma, log_rmse=0, validation_male_free=0, validation_male_half=0.1, validation_male_two_thirds=0.2,
+                    model_id=entry['model_id'], event_id=entry['event_id'], log_area_ratios=[0, 1], log_perimeter_ratios=[0, sigma])
     monkeypatch.setattr(s, 'load_run', fake)
     report = s.score(config, inv, root)
     assert report['models'][0]['sigma'] == pytest.approx(0.5)

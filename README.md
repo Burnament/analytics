@@ -24,3 +24,5 @@ and [agent guide](AGENTS.md). Controls recover known geometry; they are not simu
 protocol; `evidence/submissions.json` indexes accepted bundles. `docs/` is the technical
 site and score-export source. Shared `firebench` and the optional ELMFIRE importer are
 inherited contract utilities, not analytics orchestration or actual engine execution.
+
+See the [benchmark strategy](docs/benchmark.md) for historical sequences, capability comparisons and exploratory Fire VASE/embedding tests. Generate the separate historical export with `python -m burnament_analytics.historical`.

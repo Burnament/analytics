@@ -86,7 +86,7 @@ def fit_run(rows, config):
     return result
 
 
-def load_run(entry, config, root):
+def load_run(entry, config, root, geometry_only=False):
     root = Path(root).resolve()
     bundle = (root / entry['bundle_path']).resolve()
     if not bundle.is_relative_to(root) or not bundle.is_dir():
@@ -141,6 +141,9 @@ def load_run(entry, config, root):
         perimeter = exterior + holes if config['measurement']['perimeter_convention'] == 'total' else exterior
         rows.append(dict(time_s=feature['properties']['time_s'], area_m2=geometry.area, perimeter_m=perimeter))
         previous = geometry
+    if geometry_only:
+        return collection, manifest, dict(receipt_sha256=digest(bundle / 'receipt.json'),
+                                          acceptance_sha256=digest(bundle / 'acceptance.json'))
     return fit_run(rows, config) | dict(run_id=manifest['run_id'], engine=manifest['execution']['engine'],
         worker_commit=request['target_commit'], receipt_sha256=digest(bundle / 'receipt.json'),
         acceptance_sha256=digest(bundle / 'acceptance.json'), manifest_sha256=digest(bundle / 'manifest.json'),
@@ -210,6 +213,7 @@ def score(config, inventory, root):
             complete_events=len(events), expected_events=len(ids), valid_runs=sum(f['model_id'] == mid for f in fits),
             expected_runs=sum(k[0] == mid for k in expected), sigma=None, sigma_ci=None, distance_half=None,
             distance_two_thirds=None, contains_half=None, contains_two_thirds=None, half_proximity_rank=None,
+            two_thirds_proximity_rank=None,
             geometric_validation_rank=None, half_minus_two_thirds_loss=None, half_minus_two_thirds_loss_ci=None,
             excess_perimeter_slope=None, **{k: None for k in fields if k != 'sigma'})
         if events:
@@ -227,7 +231,8 @@ def score(config, inventory, root):
                             for e in sample) for sample in samples]
             row['half_minus_two_thirds_loss_ci'] = interval(deltas, uncertainty['confidence'])
         summaries.append(row)
-    for field, rank in [('distance_half', 'half_proximity_rank'), ('validation_male_free', 'geometric_validation_rank')]:
+    for field, rank in [('distance_half', 'half_proximity_rank'), ('distance_two_thirds', 'two_thirds_proximity_rank'),
+                        ('validation_male_free', 'geometric_validation_rank')]:
         last, position = None, None
         for index, row in enumerate(sorted((r for r in summaries if r['status'] == 'ranked'),
                                            key=lambda r: (r[field], r['model_id'])), 1):
@@ -242,10 +247,13 @@ def score(config, inventory, root):
             comparisons.append(dict(model_a=a['model_id'], model_b=b['model_id'], sigma_a_minus_b=a['sigma'] - b['sigma'],
                                     paired_event_ci=interval(differences, uncertainty['confidence'])))
     implementation = hashlib.sha256(Path(__file__).read_bytes() + Path(__file__).with_name('publication.py').read_bytes()).hexdigest()
-    return dict(schema_version=VERSION, analysis='anchored-log-ols-through-origin', intercept=0.0,
+    report = dict(schema_version=VERSION, analysis='anchored-log-ols-through-origin', intercept=0.0,
                 campaign_id=config['campaign_id'], mode=config['mode'], protocol_status=config['status'], protocol=config,
                 protocol_sha256=fingerprint(config), inventory_sha256=fingerprint(inventory), implementation_sha256=implementation,
                 models=summaries, run_fits=fits, exclusions=exclusions, paired_comparisons=comparisons)
+    from .publication import loglog_svg
+    report['loglog_svg'] = loglog_svg(report)
+    return report
 
 
 def csv_text(rows, columns):
@@ -258,9 +266,9 @@ def csv_text(rows, columns):
 
 
 def artifacts(report):
-    from .publication import markdown, exponent_svg
+    from .publication import markdown, exponent_svg, loglog_svg
     return {'report.json': json.dumps(report, indent=2, allow_nan=False) + '\n',
-            'leaderboard.csv': csv_text(report['models'], ['model_id', 'status', 'half_proximity_rank', 'geometric_validation_rank',
+            'leaderboard.csv': csv_text(report['models'], ['model_id', 'status', 'half_proximity_rank', 'two_thirds_proximity_rank', 'geometric_validation_rank',
                 'sigma', 'sigma_ci', 'distance_half', 'distance_two_thirds', 'contains_half', 'contains_two_thirds',
                 'complete_events', 'expected_events', 'valid_runs', 'expected_runs', 'validation_male_free',
                 'validation_male_half', 'validation_male_two_thirds', 'half_minus_two_thirds_loss', 'half_minus_two_thirds_loss_ci']),
@@ -270,7 +278,7 @@ def artifacts(report):
                 'receipt_sha256', 'acceptance_sha256', 'manifest_sha256', 'geometry_sha256']),
             'exclusions.csv': csv_text(report['exclusions'], ['model_id', 'event_id', 'replicate', 'kind', 'reason']),
             'comparisons.csv': csv_text(report['paired_comparisons'], ['model_a', 'model_b', 'sigma_a_minus_b', 'paired_event_ci']),
-            'exponents.svg': exponent_svg(report), 'leaderboard.md': markdown(report)}
+            'exponents.svg': exponent_svg(report), 'loglog.svg': loglog_svg(report), 'leaderboard.md': markdown(report)}
 
 
 def write_report(report, output):

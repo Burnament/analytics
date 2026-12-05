@@ -18,27 +18,52 @@ is estimated within runs, then averaged over matched independent events.
 
 ## Exponents and reference proximity
 
-Proximity rank orders **|σ − ½|** from low to high. It measures closeness to
-the reference, **not accuracy or model quality**. Only complete campaigns are ranked.
+Two independent boards rank distance to **½** and **⅔**, respectively.
+Both use the same exponent estimates, eligibility rules and tie tolerance.
+Proximity measures closeness to a hypothesis, not accuracy or model quality.
 
 ![Model exponents and event-bootstrap intervals against one-half and two-thirds references.](scores/exponents.svg)
 
-| Rank | Model website | σ | 95% event interval | Distance to ½ | Distance to ⅔ | Events | Status |
-| ---: | --- | ---: | --- | ---: | ---: | ---: | --- |
-| — | [CAWFE](https://burnament.github.io/cawfe/) | — | — | — | — | 0/0 | no-results |
-| — | [Cell2Fire](https://burnament.github.io/cell2fire/) | — | — | — | — | 0/0 | no-results |
-| — | [ELMFIRE](https://burnament.github.io/elmfire/) | — | — | — | — | 0/0 | no-results |
-| — | [FARSITE](https://burnament.github.io/farsite/) | — | — | — | — | 0/0 | no-results |
-| — | [FIRETEC](https://burnament.github.io/firetec/) | — | — | — | — | 0/0 | no-results |
-| — | [FlamMap / MTT](https://burnament.github.io/flammap-mtt/) | — | — | — | — | 0/0 | no-results |
-| — | [PHOENIX RapidFire](https://burnament.github.io/phoenix-rapidfire/) | — | — | — | — | 0/0 | no-results |
-| — | [QUIC-Fire](https://burnament.github.io/quic-fire/) | — | — | — | — | 0/0 | no-results |
-| — | [Spark](https://burnament.github.io/spark/) | — | — | — | — | 0/0 | no-results |
-| — | [W.I.S.E.](https://burnament.github.io/wise/) | — | — | — | — | 0/0 | no-results |
-| — | [WFDS](https://burnament.github.io/wfds/) | — | — | — | — | 0/0 | no-results |
-| — | [WRF-SFIRE](https://burnament.github.io/wrf-sfire/) | — | — | — | — | 0/0 | no-results |
+### Closest to ½
 
-Intervals containing ½ are not equivalence tests or proof of a universal
+Ranked by **|σ − ½|**, smallest first.
+
+| Rank | Model website | σ | 95% event interval | Distance to ½ | Events | Status |
+| ---: | --- | ---: | --- | ---: | ---: | --- |
+| — | [CAWFE](https://burnament.github.io/cawfe/) | — | — | — | 0/0 | no-results |
+| — | [Cell2Fire](https://burnament.github.io/cell2fire/) | — | — | — | 0/0 | no-results |
+| — | [ELMFIRE](https://burnament.github.io/elmfire/) | — | — | — | 0/0 | no-results |
+| — | [FARSITE](https://burnament.github.io/farsite/) | — | — | — | 0/0 | no-results |
+| — | [FIRETEC](https://burnament.github.io/firetec/) | — | — | — | 0/0 | no-results |
+| — | [FlamMap / MTT](https://burnament.github.io/flammap-mtt/) | — | — | — | 0/0 | no-results |
+| — | [PHOENIX RapidFire](https://burnament.github.io/phoenix-rapidfire/) | — | — | — | 0/0 | no-results |
+| — | [QUIC-Fire](https://burnament.github.io/quic-fire/) | — | — | — | 0/0 | no-results |
+| — | [Spark](https://burnament.github.io/spark/) | — | — | — | 0/0 | no-results |
+| — | [W.I.S.E.](https://burnament.github.io/wise/) | — | — | — | 0/0 | no-results |
+| — | [WFDS](https://burnament.github.io/wfds/) | — | — | — | 0/0 | no-results |
+| — | [WRF-SFIRE](https://burnament.github.io/wrf-sfire/) | — | — | — | 0/0 | no-results |
+
+### Closest to ⅔
+
+Ranked by **|σ − ⅔|**, smallest first.
+
+| Rank | Model website | σ | 95% event interval | Distance to ⅔ | Events | Status |
+| ---: | --- | ---: | --- | ---: | ---: | --- |
+| — | [CAWFE](https://burnament.github.io/cawfe/) | — | — | — | 0/0 | no-results |
+| — | [Cell2Fire](https://burnament.github.io/cell2fire/) | — | — | — | 0/0 | no-results |
+| — | [ELMFIRE](https://burnament.github.io/elmfire/) | — | — | — | 0/0 | no-results |
+| — | [FARSITE](https://burnament.github.io/farsite/) | — | — | — | 0/0 | no-results |
+| — | [FIRETEC](https://burnament.github.io/firetec/) | — | — | — | 0/0 | no-results |
+| — | [FlamMap / MTT](https://burnament.github.io/flammap-mtt/) | — | — | — | 0/0 | no-results |
+| — | [PHOENIX RapidFire](https://burnament.github.io/phoenix-rapidfire/) | — | — | — | 0/0 | no-results |
+| — | [QUIC-Fire](https://burnament.github.io/quic-fire/) | — | — | — | 0/0 | no-results |
+| — | [Spark](https://burnament.github.io/spark/) | — | — | — | 0/0 | no-results |
+| — | [W.I.S.E.](https://burnament.github.io/wise/) | — | — | — | 0/0 | no-results |
+| — | [WFDS](https://burnament.github.io/wfds/) | — | — | — | 0/0 | no-results |
+| — | [WRF-SFIRE](https://burnament.github.io/wrf-sfire/) | — | — | — | 0/0 | no-results |
+
+
+Intervals containing either reference are not equivalence tests or proof of a universal
 exponent. Incomplete models can show descriptive estimates but receive no rank
 or confidence interval. Synthetic controls remain separate from this table.
 
@@ -65,6 +90,8 @@ error (MALE) is better; negative Δ favors ½ over ⅔.
 | — | WRF-SFIRE | — | — | — | — |
 
 ## Origin constraint
+
+![Accepted trajectory log coordinates and reference slopes](scores/loglog.svg)
 
 **Every regression passes through (0, 0):** `log(P/P₀) = σ log(A/A₀)`.
 The first retained snapshot defines `A₀` and `P₀`. The intercept is exactly

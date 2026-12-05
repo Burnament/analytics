@@ -1,0 +1,315 @@
+{
+  "schema_version": "1.0.0",
+  "analysis": "historical-exact-time-v1",
+  "mode": "tournament",
+  "campaign_id": "scaling-v1",
+  "protocol_status": "draft",
+  "protocol": {
+    "schema_version": "1.0.0",
+    "status": "draft",
+    "campaign_id": "scaling-v1",
+    "events": []
+  },
+  "protocol_sha256": "efba36fcaf7de5eab95ab85120768527d25bfb7c0c5e8e821af06ad7f4c6a48e",
+  "scaling_protocol_sha256": "9ec46e1ab3731c375115a3c8d4c73bb2cbbd8d999376316d4b82e7d2a37ff561",
+  "inventory_sha256": "df9082259b5fd8f2e8d0f181735af4e59bce69d12cfaf00510a1b1f1428e7029",
+  "implementation_sha256": "c69930b706c81349996535e849c3baf6ab1dd291f2f4b7019fce187edc54ef4d",
+  "admission_implementation_sha256": "575969ec93d87ecb3abcf54096ec0acc0c9b7c6e58f9d82a86c9aaf4788da2ed",
+  "models": [
+    {
+      "model_id": "elmfire",
+      "name": "ELMFIRE",
+      "status": "incomplete",
+      "complete_events": 0,
+      "expected_events": 0,
+      "valid_runs": 0,
+      "metrics": {
+        "mean_iou": null,
+        "mean_relative_area_error": null,
+        "persistence_relative_area_error": null,
+        "area_skill_vs_persistence": null,
+        "normalized_increment_error": null,
+        "developmental_area_error": null
+      },
+      "intervals": {
+        "mean_iou": null,
+        "mean_relative_area_error": null,
+        "persistence_relative_area_error": null,
+        "area_skill_vs_persistence": null,
+        "normalized_increment_error": null,
+        "developmental_area_error": null
+      }
+    },
+    {
+      "model_id": "farsite",
+      "name": "FARSITE",
+      "status": "incomplete",
+      "complete_events": 0,
+      "expected_events": 0,
+      "valid_runs": 0,
+      "metrics": {
+        "mean_iou": null,
+        "mean_relative_area_error": null,
+        "persistence_relative_area_error": null,
+        "area_skill_vs_persistence": null,
+        "normalized_increment_error": null,
+        "developmental_area_error": null
+      },
+      "intervals": {
+        "mean_iou": null,
+        "mean_relative_area_error": null,
+        "persistence_relative_area_error": null,
+        "area_skill_vs_persistence": null,
+        "normalized_increment_error": null,
+        "developmental_area_error": null
+      }
+    },
+    {
+      "model_id": "flammap-mtt",
+      "name": "FlamMap / MTT",
+      "status": "incomplete",
+      "complete_events": 0,
+      "expected_events": 0,
+      "valid_runs": 0,
+      "metrics": {
+        "mean_iou": null,
+        "mean_relative_area_error": null,
+        "persistence_relative_area_error": null,
+        "area_skill_vs_persistence": null,
+        "normalized_increment_error": null,
+        "developmental_area_error": null
+      },
+      "intervals": {
+        "mean_iou": null,
+        "mean_relative_area_error": null,
+        "persistence_relative_area_error": null,
+        "area_skill_vs_persistence": null,
+        "normalized_increment_error": null,
+        "developmental_area_error": null
+      }
+    },
+    {
+      "model_id": "wise",
+      "name": "W.I.S.E.",
+      "status": "incomplete",
+      "complete_events": 0,
+      "expected_events": 0,
+      "valid_runs": 0,
+      "metrics": {
+        "mean_iou": null,
+        "mean_relative_area_error": null,
+        "persistence_relative_area_error": null,
+        "area_skill_vs_persistence": null,
+        "normalized_increment_error": null,
+        "developmental_area_error": null
+      },
+      "intervals": {
+        "mean_iou": null,
+        "mean_relative_area_error": null,
+        "persistence_relative_area_error": null,
+        "area_skill_vs_persistence": null,
+        "normalized_increment_error": null,
+        "developmental_area_error": null
+      }
+    },
+    {
+      "model_id": "spark",
+      "name": "Spark",
+      "status": "incomplete",
+      "complete_events": 0,
+      "expected_events": 0,
+      "valid_runs": 0,
+      "metrics": {
+        "mean_iou": null,
+        "mean_relative_area_error": null,
+        "persistence_relative_area_error": null,
+        "area_skill_vs_persistence": null,
+        "normalized_increment_error": null,
+        "developmental_area_error": null
+      },
+      "intervals": {
+        "mean_iou": null,
+        "mean_relative_area_error": null,
+        "persistence_relative_area_error": null,
+        "area_skill_vs_persistence": null,
+        "normalized_increment_error": null,
+        "developmental_area_error": null
+      }
+    },
+    {
+      "model_id": "phoenix-rapidfire",
+      "name": "PHOENIX RapidFire",
+      "status": "incomplete",
+      "complete_events": 0,
+      "expected_events": 0,
+      "valid_runs": 0,
+      "metrics": {
+        "mean_iou": null,
+        "mean_relative_area_error": null,
+        "persistence_relative_area_error": null,
+        "area_skill_vs_persistence": null,
+        "normalized_increment_error": null,
+        "developmental_area_error": null
+      },
+      "intervals": {
+        "mean_iou": null,
+        "mean_relative_area_error": null,
+        "persistence_relative_area_error": null,
+        "area_skill_vs_persistence": null,
+        "normalized_increment_error": null,
+        "developmental_area_error": null
+      }
+    },
+    {
+      "model_id": "cell2fire",
+      "name": "Cell2Fire",
+      "status": "incomplete",
+      "complete_events": 0,
+      "expected_events": 0,
+      "valid_runs": 0,
+      "metrics": {
+        "mean_iou": null,
+        "mean_relative_area_error": null,
+        "persistence_relative_area_error": null,
+        "area_skill_vs_persistence": null,
+        "normalized_increment_error": null,
+        "developmental_area_error": null
+      },
+      "intervals": {
+        "mean_iou": null,
+        "mean_relative_area_error": null,
+        "persistence_relative_area_error": null,
+        "area_skill_vs_persistence": null,
+        "normalized_increment_error": null,
+        "developmental_area_error": null
+      }
+    },
+    {
+      "model_id": "wrf-sfire",
+      "name": "WRF-SFIRE",
+      "status": "incomplete",
+      "complete_events": 0,
+      "expected_events": 0,
+      "valid_runs": 0,
+      "metrics": {
+        "mean_iou": null,
+        "mean_relative_area_error": null,
+        "persistence_relative_area_error": null,
+        "area_skill_vs_persistence": null,
+        "normalized_increment_error": null,
+        "developmental_area_error": null
+      },
+      "intervals": {
+        "mean_iou": null,
+        "mean_relative_area_error": null,
+        "persistence_relative_area_error": null,
+        "area_skill_vs_persistence": null,
+        "normalized_increment_error": null,
+        "developmental_area_error": null
+      }
+    },
+    {
+      "model_id": "cawfe",
+      "name": "CAWFE",
+      "status": "incomplete",
+      "complete_events": 0,
+      "expected_events": 0,
+      "valid_runs": 0,
+      "metrics": {
+        "mean_iou": null,
+        "mean_relative_area_error": null,
+        "persistence_relative_area_error": null,
+        "area_skill_vs_persistence": null,
+        "normalized_increment_error": null,
+        "developmental_area_error": null
+      },
+      "intervals": {
+        "mean_iou": null,
+        "mean_relative_area_error": null,
+        "persistence_relative_area_error": null,
+        "area_skill_vs_persistence": null,
+        "normalized_increment_error": null,
+        "developmental_area_error": null
+      }
+    },
+    {
+      "model_id": "quic-fire",
+      "name": "QUIC-Fire",
+      "status": "incomplete",
+      "complete_events": 0,
+      "expected_events": 0,
+      "valid_runs": 0,
+      "metrics": {
+        "mean_iou": null,
+        "mean_relative_area_error": null,
+        "persistence_relative_area_error": null,
+        "area_skill_vs_persistence": null,
+        "normalized_increment_error": null,
+        "developmental_area_error": null
+      },
+      "intervals": {
+        "mean_iou": null,
+        "mean_relative_area_error": null,
+        "persistence_relative_area_error": null,
+        "area_skill_vs_persistence": null,
+        "normalized_increment_error": null,
+        "developmental_area_error": null
+      }
+    },
+    {
+      "model_id": "firetec",
+      "name": "FIRETEC",
+      "status": "incomplete",
+      "complete_events": 0,
+      "expected_events": 0,
+      "valid_runs": 0,
+      "metrics": {
+        "mean_iou": null,
+        "mean_relative_area_error": null,
+        "persistence_relative_area_error": null,
+        "area_skill_vs_persistence": null,
+        "normalized_increment_error": null,
+        "developmental_area_error": null
+      },
+      "intervals": {
+        "mean_iou": null,
+        "mean_relative_area_error": null,
+        "persistence_relative_area_error": null,
+        "area_skill_vs_persistence": null,
+        "normalized_increment_error": null,
+        "developmental_area_error": null
+      }
+    },
+    {
+      "model_id": "wfds",
+      "name": "WFDS",
+      "status": "incomplete",
+      "complete_events": 0,
+      "expected_events": 0,
+      "valid_runs": 0,
+      "metrics": {
+        "mean_iou": null,
+        "mean_relative_area_error": null,
+        "persistence_relative_area_error": null,
+        "area_skill_vs_persistence": null,
+        "normalized_increment_error": null,
+        "developmental_area_error": null
+      },
+      "intervals": {
+        "mean_iou": null,
+        "mean_relative_area_error": null,
+        "persistence_relative_area_error": null,
+        "area_skill_vs_persistence": null,
+        "normalized_increment_error": null,
+        "developmental_area_error": null
+      }
+    }
+  ],
+  "run_metrics": [],
+  "paired_comparisons": [],
+  "exclusions": [],
+  "extensions": {
+    "vase": "normalized-area diagnostic",
+    "embeddings": "planned"
+  }
+}

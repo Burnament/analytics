@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" role="img" aria-labelledby="title desc">
+<title id="title">Perimeter versus area in log coordinates</title>
+<desc id="desc">Each trace uses its recorded first-snapshot anchor. Reference slopes are one half and two thirds.</desc>
+<rect width="800" height="420" fill="#f5f7f7"/>
+<g font-family="system-ui,sans-serif" font-size="14" fill="#182c31">
+<path d="M70 60 V350 H690" stroke="#182c31" fill="none"/>
+<text x="350" y="400">log(A / A₀)</text>
+<text transform="translate(22 270) rotate(-90)">log(P / P₀)</text>
+<path d="M70.00 350.00 L690.00 132.50" stroke="#a7351e" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="710" y="132.50">½</text>
+<path d="M70.00 350.00 L690.00 60.00" stroke="#286b83" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="710" y="60.00">⅔</text>
+<text x="70.00" y="373" text-anchor="middle">0.00</text>
+<text x="60" y="350.00" text-anchor="end">0.00</text>
+<text x="380.00" y="373" text-anchor="middle">0.50</text>
+<text x="60" y="205.00" text-anchor="end">0.33</text>
+<text x="690.00" y="373" text-anchor="middle">1.00</text>
+<text x="60" y="60.00" text-anchor="end">0.67</text>
+<text x="120" y="100">Reference lines only — awaiting accepted model trajectories</text>
+</g></svg>

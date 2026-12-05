@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-05 — Separate reference leaderboards
+
+- Added independent ½ and ⅔ proximity boards, sharing estimates, eligibility and tie rules.
+
+## 2026-12-05 — Benchmark readiness
+
+- Added a benchmark strategy, exact-time historical sequence evaluation from accepted bundles, persistence and developmental diagnostics, event-bootstrap intervals and paired model/version differences. Added provenance exports, a log-log trajectory figure and admission/metric tests. Historical and embedding evidence remain absent/planned; no real model score is asserted.
+
 ## Scaling evaluation system — 2026-12-04
 
 - Add origin-constrained fits, strict accepted-evidence admission, matched event/replicate aggregation, event-bootstrap intervals, separate proximity and geometric-fit rankings, exports and known-shape controls. Keep public presentation in public_dashboard.

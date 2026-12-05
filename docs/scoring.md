@@ -97,8 +97,10 @@ the shared scenario hash identifies the reviewed common forcing/initialization.
 
 - **Exponent:** unrestricted σ from each anchored run. Equal-weight replicate means
   form event estimates; complete independent events then receive equal weight.
-- **Proximity rank:** ascending `|σ − ½|`. This is closeness to a hypothesis, not
-  accuracy or quality. Distance from ⅔ is shown beside it. Ties within 10⁻¹² share rank.
+- **Separate proximity boards:** the ½ board ranks ascending `|σ − ½|`; the ⅔
+  board ranks ascending `|σ − ⅔|`. Each uses the same estimates and complete-campaign
+  eligibility. These measure closeness to hypotheses, not accuracy or quality.
+  Ties within 10⁻¹² share rank independently on each board.
 - **Geometric validation:** train on the chronological prefix (default 60%), keeping
   at least three training and two validation snapshots. Compare the free training
   slope, fixed ½ and fixed ⅔ on the remaining log perimeter values, all through the

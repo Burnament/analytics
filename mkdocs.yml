@@ -3,6 +3,7 @@ site_description: Origin-constrained scaling evaluation and reproducible score r
 site_url: https://burnament.github.io/analytics/
 repo_url: https://github.com/Burnament/analytics
 nav:
+  - Benchmark strategy: benchmark.md
   - Evaluation: index.md
   - Scoring protocol: scoring.md
   - Technical results: leaderboard.md
